@@ -2,39 +2,64 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#EEF2F9">
 <title>출석하기 · 선임간호사 AI 특강</title>
+<link rel="preconnect" href="https://fastly.jsdelivr.net" crossorigin>
 <style>
-body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;background:#EEF3FF;color:#14213D;word-break:keep-all}
-.w{max-width:440px;margin:0 auto;padding:26px 20px 40px}
-.tag{display:inline-block;background:#2347E2;color:#fff;font-weight:800;font-size:14px;padding:7px 14px;border-radius:999px}
-h1{font-size:28px;margin:14px 0 6px;letter-spacing:-.03em}
-.sub{color:#56607A;font-size:16px;margin:0 0 20px;line-height:1.5}
-.card{background:#fff;border-radius:20px;padding:22px 20px;box-shadow:0 10px 30px rgba(35,71,226,.12)}
-label{display:block;font-weight:800;font-size:17px;margin:0 0 8px}
-input{width:100%;box-sizing:border-box;font-size:20px;padding:14px;border:2px solid #D5DEF5;border-radius:12px;margin-bottom:18px;outline:none;font-family:inherit}
-input:focus{border-color:#2347E2}
-button{width:100%;font-size:21px;font-weight:800;color:#fff;background:linear-gradient(180deg,#4A72FF,#2347E2);border:0;border-radius:14px;padding:16px;cursor:pointer;font-family:inherit}
-button:disabled{opacity:.55}
-.err{color:#C2410C;font-size:16px;font-weight:700;min-height:20px;margin:-6px 0 12px;line-height:1.45}
-.note{font-size:13px;color:#6B7590;margin:14px 0 0;line-height:1.55}
-.done{text-align:center;padding:34px 16px}
-.ok{width:88px;height:88px;border-radius:50%;background:#16A34A;color:#fff;font-size:50px;line-height:88px;margin:0 auto 14px;animation:pop .55s cubic-bezier(.3,1.6,.5,1)}
-.done.t .ok{background:#D97706}
+/* 에스코어드림 웹폰트(눈누 · SIL OFL) */
+@font-face{font-family:'SCDream';src:url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-4Regular.woff') format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:'SCDream';src:url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-6Bold.woff') format('woff');font-weight:700;font-display:swap}
+@font-face{font-family:'SCDream';src:url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-8Heavy.woff') format('woff');font-weight:900;font-display:swap}
+:root{--bg:#EEF2F9;--ink:#101C47;--sub:#3E4A70;--dim:#6B7493;--line:#D8DFEE;--blue:#1E40D8;--green:#16A34A;--amber:#D97706}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:'SCDream',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-weight:400;color:var(--ink);word-break:keep-all;letter-spacing:-.02em;
+  background:radial-gradient(120% 60% at 100% 0%,#DCE5FA 0%,rgba(220,229,250,0) 60%),radial-gradient(90% 50% at 0% 100%,#E3EEFB 0%,rgba(227,238,251,0) 70%),var(--bg);-webkit-text-size-adjust:100%}
+.w{max-width:460px;margin:0 auto;padding:28px 20px 36px}
+.tag{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 16px;border-radius:999px;background:linear-gradient(90deg,#2347E2,#4272FF);color:#fff;font-size:13px;font-weight:700;box-shadow:0 6px 14px rgba(35,71,226,.22)}
+.tag i{width:7px;height:7px;border-radius:50%;background:#7CF0A9;box-shadow:0 0 0 3px rgba(124,240,169,.25)}
+h1{font-size:34px;font-weight:900;margin:18px 0 8px;letter-spacing:-.04em;line-height:1.2}
+.sub{color:var(--sub);font-size:15.5px;margin:0 0 22px;line-height:1.65}
+.sub b{color:var(--blue);font-weight:700}
+.card{background:#fff;border-radius:22px;padding:24px 20px 20px;box-shadow:0 1px 0 rgba(16,28,71,.04),0 18px 40px rgba(16,28,71,.10);border:1px solid rgba(216,223,238,.7)}
+label{display:block;font-size:15px;font-weight:700;color:var(--ink);margin:0 0 8px}
+label small{font-weight:400;color:var(--dim);font-size:12.5px;margin-left:6px}
+input{width:100%;font:inherit;font-size:19px;font-weight:700;color:var(--ink);padding:15px 16px;margin:0 0 18px;border:2px solid var(--line);border-radius:14px;background:#F6F8FD;outline:none;-webkit-appearance:none;transition:border-color .15s,background .15s,box-shadow .15s}
+input::placeholder{color:#A4ACC4;font-weight:400}
+input:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(30,64,216,.12)}
+.err{display:flex;gap:10px;align-items:flex-start;margin:-4px 0 16px;padding:13px 14px;border-radius:14px;background:#FFF4E5;border:1.5px solid #F8D19A;color:#8A4B06;font-size:14.5px;font-weight:700;line-height:1.55}
+.err:empty{display:none}
+.err::before{content:"!";flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--amber);color:#fff;font-size:13px;font-weight:900;margin-top:1px}
+button{width:100%;height:58px;font:inherit;font-size:19px;font-weight:900;color:#fff;letter-spacing:-.02em;border:0;border-radius:16px;cursor:pointer;
+  background:linear-gradient(90deg,#2347E2,#4272FF);box-shadow:0 10px 22px rgba(35,71,226,.28);transition:transform .1s,opacity .15s}
+button:active{transform:scale(.985)}
+button:disabled{opacity:.6}
+.note{display:flex;gap:8px;font-size:12.5px;color:var(--dim);margin:16px 2px 0;line-height:1.6}
+.note::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:#A4ACC4;margin-top:8px}
+.done{text-align:center;padding:36px 20px 30px}
+.ok{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;margin:0 auto 18px;background:var(--green);color:#fff;font-size:52px;font-weight:900;
+  box-shadow:0 0 0 10px rgba(22,163,74,.12),0 14px 28px rgba(22,163,74,.28);animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
+.done.t .ok{background:var(--amber);box-shadow:0 0 0 10px rgba(217,119,6,.12),0 14px 28px rgba(217,119,6,.28)}
+.done h2{font-size:26px;font-weight:900;margin:0 0 8px;letter-spacing:-.03em}
+.done p{color:var(--sub);font-size:15.5px;margin:0;line-height:1.6}
 @keyframes pop{from{transform:scale(0)}to{transform:none}}
+.foot{text-align:center;color:#8C94AE;font-size:12px;margin-top:22px}
+@media (prefers-reduced-motion:reduce){.ok{animation:none}}
 </style></head>
-<body><div class="w">
-<span class="tag">2026. 12. 11.(금) 선임간호사 AI 특강</span>
+<body><main class="w">
+<span class="tag"><i></i>2026. 12. 11.(금) 선임간호사 AI 특강</span>
 <h1>출석하기</h1>
-<p class="sub"><b>신청할 때 적은 이름 그대로</b> 적어 주세요. 강의실 화면에 <b>참석</b>으로 표시돼요.</p>
-<div class="card" id="f">
+<p class="sub"><b>신청할 때 적은 이름 그대로</b> 적어 주세요.<br>강의실 화면에 참석으로 표시돼요.</p>
+<section class="card" id="f">
   <label for="n">이름</label><input id="n" autocomplete="name" maxlength="10" placeholder="예: 나해백">
-  <label for="d">부서</label><input id="d" maxlength="20" placeholder="예: 10B, MICU">
+  <label for="d">부서 <small>병동 · 부서 이름</small></label><input id="d" maxlength="20" placeholder="예: 10B, MICU">
   <div class="err" id="e" role="alert"></div>
   <button id="b" type="button">출석하기</button>
   <p class="note">로그인 없이 써요. 연락처 · 사번은 받지 않아요. 강의실 화면에는 이름 가운데 글자를 가려서 보여 드려요.</p>
-</div>
-<div class="card done" id="ok" hidden><div class="ok">✓</div><h1 id="who"></h1><p class="sub" id="msg">출석했어요. 강의실 화면을 봐 주세요!</p></div>
-</div>
+</section>
+<section class="card done" id="ok" hidden><div class="ok"><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2 id="who"></h2><p id="msg">출석했어요. 강의실 화면을 봐 주세요!</p></section>
+<p class="foot">해운대백병원 간호교육팀</p>
+</main>
 <script>
 /* 2026-12-11 선임간호사 AI 특강 출석 페이지 · 해운대백병원 간호교육팀
    이름 · 부서를 구글 Apps Script로 보냄(로그인 정보 없이). 신청 명단 대조는 Apps Script 쪽에서 함. */
